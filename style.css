@@ -1,3 +1,85 @@
+.paper-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.paper {
+    position: absolute;
+    top: 0;
+    width: 50.5%;
+    height: 100%;
+    background-color: #f276a7;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(0,0,0,0.025) 4px
+        );
+}
+
+.paper-left {
+    left: 0;
+    clip-path: polygon(
+        0 0, 100% 0, 96% 10%, 100% 20%,
+        95% 30%, 100% 40%, 95% 50%,
+        100% 60%, 95% 70%, 100% 80%,
+        96% 90%, 100% 100%, 0 100%
+    );
+}
+
+.paper-right {
+    right: 0;
+    clip-path: polygon(
+        0 0, 100% 0, 100% 100%, 0 100%,
+        5% 90%, 0 80%, 5% 70%, 0 60%,
+        5% 50%, 0 40%, 5% 30%, 0 20%,
+        5% 10%
+    );
+}
+
+.opening-text {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 900;
+    font-size: clamp(17px, 4vw, 30px);
+    text-align: center;
+    letter-spacing: 3px;
+    color: black;
+    white-space: nowrap;
+}
+
+.paper-opening.open .paper-left {
+    animation: tearLeft 1.5s ease-in forwards;
+}
+
+.paper-opening.open .paper-right {
+    animation: tearRight 1.5s ease-in forwards;
+}
+
+.paper-opening.open .opening-text {
+    animation: fadeText .35s ease forwards;
+}
+
+@keyframes tearLeft {
+    to { transform: translateX(-105%) rotate(-8deg); }
+}
+
+@keyframes tearRight {
+    to { transform: translateX(105%) rotate(8deg); }
+}
+
+@keyframes fadeText {
+    to { opacity: 0; }
+}
+
 * {
     margin: 0;
     padding: 0;
