@@ -1,0 +1,107 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F276A7;
+    font-family: Georgia, serif;
+    color: #171217;
+}
+
+.intro {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+/* COVER */
+
+.cover img {
+    width: 100%;
+    display: block;
+}
+
+/* FRIENDS */
+
+.friends-section,
+.years-section {
+    padding: 30px 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.friends-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.friend {
+    background: #fff0f5;
+    padding: 8px;
+    border: 2px solid black;
+    box-shadow: 4px 4px black;
+    text-align: center;
+    transform: rotate(-2deg);
+}
+
+.friend:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.friend img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.friend p {
+    padding: 8px 2px 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* YEAR BUTTONS */
+
+.years-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.year-button {
+    background: black;
+    color: white;
+    text-decoration: none;
+    padding: 18px 35px;
+    font-size: 30px;
+    font-weight: bold;
+    border: 3px solid black;
+    box-shadow: 5px 5px #fff0f5;
+    transition: 0.2s;
+}
+
+.year-button:hover {
+    background: white;
+    color: black;
+    transform: translateY(-5px) rotate(-2deg);
+}
+
+@media (max-width: 450px) {
+    .friends-container {
+        gap: 12px;
+    }
+
+    .year-button {
+        padding: 14px 25px;
+        font-size: 25px;
+    }
+}
